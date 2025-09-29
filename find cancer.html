@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancer Prediction System</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+        input { padding: 8px; margin: 5px; }
+        button { padding: 10px; font-size: 16px; cursor: pointer; }
+        #result { margin-top: 15px; font-weight: bold; }
+    </style>
+    <script>
+        async function predictCancer() {
+    let data = {
+        age: parseFloat(document.getElementById('age').value),
+        gender: parseFloat(document.getElementById('gender').value),
+        bmi: parseFloat(document.getElementById('bmi').value),
+        smoking: parseFloat(document.getElementById('smoking').value),
+        genetic_risk: parseFloat(document.getElementById('geneticRisk').value),
+        physical_activity: parseFloat(document.getElementById('physicalActivity').value),
+        alcohol_intake: parseFloat(document.getElementById('alcoholIntake').value),
+        cancer_history: parseFloat(document.getElementById('cancerHistory').value)
+    };
+
+    let response = await fetch('http://127.0.0.1:5000/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)   // ✅ Send as object
+    });
+
+    let result = await response.json();
+    document.getElementById('result').innerText = 'Prediction: ' + result.prediction;
+}
+
+    </script>
+</head>
+<body>
+    <h2>Cancer Prediction System</h2>
+    <label>Age: <input type="number" id="age"></label><br>
+    <label>Gender (0-F, 1-M): <input type="number" id="gender"></label><br>
+    <label>BMI: <input type="number" id="bmi"></label><br>
+    <label>Smoking (0-No, 1-Yes): <input type="number" id="smoking"></label><br>
+    <label>Genetic Risk (0-No, 1-Yes): <input type="number" id="geneticRisk"></label><br>
+    <label>Physical Activity: <input type="number" id="physicalActivity"></label><br>
+    <label>Alcohol Intake: <input type="number" id="alcoholIntake"></label><br>
+    <label>Cancer History (0-No, 1-Yes): <input type="number" id="cancerHistory"></label><br>
+    
+    <button onclick="predictCancer()">Check Prediction</button>
+    <p id="result"></p>
+</body>
+</html>

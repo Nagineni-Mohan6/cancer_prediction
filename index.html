@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancer Chatbot</title>
+  <style>
+        :root{
+    --red:#12d820;
+    --light-red: whitesmoke;
+}    
+
+*{
+    font-family: 'Nunito', sans-serif;
+    margin:0; padding:0;
+    box-sizing: border-box; 
+    text-decoration: none;
+    text-transform: capitalize;
+}
+html{
+    font-size: 62%;
+}
+body{
+    background:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBxZ0_R6CT09Iab2_qCZiIZhvJheyKILjxpA&usqp=CAU);
+}
+section{
+    padding:3rem 1%;
+}
+.btn{
+    margin-top: 1rem;
+    padding:1rem 4rem;
+    border-radius: 5rem;
+    background-color: palegreen;
+    text-align: center;
+}
+
+.btn:hover{
+    background: violet;
+}
+
+.heading{
+    text-align: center;
+    color: pink;
+    font-size: 3rem;
+    padding-bottom: 2rem;
+}
+
+.heading span{
+    text-align: center;
+    color: green;
+    background:whitesmoke;
+    border-radius: 5rem;
+    padding: .2rem 2.5rem;
+}
+
+header{
+    position: fixed;
+    top:0; left:0; right:0;
+    background: red;
+    padding:1.5rem 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header .logo{
+    font-weight: bolder;
+    font-size: 2.5rem;
+    color:rgb(20, 206, 159);
+}
+
+header .logo span{
+    color:var(--red);
+}
+
+header .navbar a{
+    color:#333;
+    font-size: 2rem;
+    padding:0 1.5rem;
+}
+
+header .navbar a:hover{
+    color:var(--red);
+}
+
+header .icons a{
+font-size: 2rem;
+margin-right: .5rem;
+border-radius: .5rem;
+color:var(--red);
+background:var(--light-red);
+text-align: center;
+}
+.contact .icons-container{
+    display:flex;
+    gap:1.5rem;             
+}
+
+.contact .icons-container .icons{
+    flex:1 1 25rem;
+    background: #fff;
+    border-radius: 2.5rem;
+    text-align: center;
+}
+
+.contact .icons-container .icons img{
+    height:6rem;
+}
+
+.contact .icons-container .icons h3{
+    font-size: 2.5rem;
+    color:#333;
+    padding:1rem 0;
+}
+
+.contact .icons-container .icons p{
+    font-size: 1.5rem;
+    color:#666;
+    padding:.2rem 0;
+}
+
+.contact .row{
+    background: #fff;
+    border-radius: 2.5rem;
+    padding:1rem;
+}
+
+.contact .row form textarea,
+.contact .row form .inputBox input{
+    margin-top: 1rem;
+    padding:1rem;
+    font-size: 1.6rem;
+    color:#333;
+    background: whitesmoke;
+    border-radius: 2.5rem;
+    width:49.5%;
+}
+
+.footer .footer-container{
+    background:#fff;
+    border:.1rem solid rgba(0,0,0,.2);
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+    padding:2rem;
+}
+ 
+.footer .footer-container .box-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap:1.5rem;
+}
+
+.footer .footer-container .box-container .box{
+    flex:1 1 25rem;
+}
+
+.footer .footer-container .box-container .box h3{
+    font-size: 2.5rem;
+    color:#333;
+    padding:.5rem 0;
+}
+
+.footer .footer-container .box-container .box a{
+    display: block;
+    font-size: 1.5rem;
+    color:#666;
+    padding:.5rem 0;
+}
+
+.footer .footer-container .box-container .box a:hover{
+    color:var(--red);
+    text-decoration: underline;
+}
+
+.footer .footer-container .credit{
+    margin-top: 2rem;
+    padding:.5rem;
+    padding-top: 2.5rem;
+    font-size: 2rem;
+    text-align: center;
+    color:#333;
+    border-top: .1rem solid rgba(0,0,0,.1);
+}
+
+.footer .footer-container .credit span{
+    color:var(--red);
+}
+
+.footer .footer-container {
+    margin-bottom: 8rem;
+}
+        .chat-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        .chat-container {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 350px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+            display: none;
+        }
+        .chat-header {
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .chat-box {
+            padding: 10px;
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            text-align: left;
+        }
+        .question-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 10px;
+        }
+        .question-btn {
+            flex: 0 0 48%;
+            padding: 5px;
+            margin: 5px 0;
+            font-size: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .chat-footer {
+            padding: 10px;
+        }
+        input, .send-btn {
+            width: calc(100% - 22px);
+            padding: 5px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .send-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* === Cancer Check Form === */
+        .cancer-check {
+            padding: 3rem;
+            text-align: center;
+        }
+        .cancer-check .form-container {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .cancer-check input, 
+        .cancer-check button {
+            width: 100%;
+            margin: 8px 0;
+            padding: 1rem;
+            border-radius: 0.8rem;
+            border: 1px solid #ccc;
+            font-size: 1.4rem;
+        }
+        .cancer-check button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .cancer-check button:hover {
+            background: #218838;
+        }
+        #cancer-result {
+            margin-top: 1rem;
+            font-size: 1.6rem;
+        }
+  </style>
+</head>
+<body>
+    
+<header>
+    <a href="#" class="logo"><span>Code Crashers</span> Cancer Cheking Website</a>
+    <nav class="navbar">
+        <a href="#">Find Home</a>
+    </nav>
+</header>
+
+<!-- ✅ Cancer Check Section -->
+<section class="cancer-check" id="cancer-check">
+  <h1 class="heading"><span>Check Cancer Risk</span></h1>
+  <div class="form-container">
+    <form id="cancer-form" onsubmit="return submitCancerForm(event)">
+      <input type="text" id="name" placeholder="Enter your name" required>
+      <input type="number" id="age" placeholder="Enter your age" required>
+      <input type="text" id="symptoms" placeholder="Enter symptoms (comma separated)">
+      <input type="number" id="value1" placeholder="Test Value 1" required>
+      <input type="number" id="value2" placeholder="Test Value 2" required>
+      <button type="submit" class="btn">Check Cancer</button>
+    </form>
+    <div id="cancer-result"></div>
+  </div>
+</section>
+
+<!-- contact section starts  -->
+<section class="contact" id="contact">
+<h1 class="heading"> <span>contact us</span></h1>
+
+<div class="icons-container">
+
+    <div class="icons">
+        <img src="https://www.citypng.com/public/uploads/preview/-51610489202ioxrpnoxox.png" alt="">
+        <h3>phone number</h3>
+        <p>+918919889419</p>
+    </div>
+
+    <div class="icons">
+        <img src="https://www.freepnglogos.com/uploads/email-png/blue-email-box-circle-png-transparent-icon-2.png " alt="">
+        <h3>email address</h3>
+        <p>mohan@gmail.com</p>
+    </div>
+
+     <div class="icons">
+        <img src="https://www.mycvny.org/wp-content/uploads/2020/06/Company-office-address-location-gps-512.png" alt="">
+        <h3>office address</h3>
+        <p>RRR team, lpu, india - 400104</p>
+    </div>
+
+</div>
+</section>
+
+<!--Queries section starts-->
+<section class="Queries" id="Queries">
+    <h1 class="heading"><span>Queries</span></h1>
+<div class="row">
+    <form action="">
+        <div class="inputBox">
+            <input type="text" placeholder="name">
+            <input type="phone number" placeholder="phone number">
+        </div>
+        <div class="inputBox">
+            <input type="email" placeholder="email">
+            <input type="text" placeholder="subject">
+        </div>
+        <textarea name="" placeholder="message" id="" cols="30" rows="10"></textarea><br>
+        <input type="submit" value="send message" class="btn">
+    </form>
+</div>
+</section>
+
+<!-- footer section starts  -->
+<section class="footer">
+<h1 class="heading"><span>About Us</span></h1>
+    <div class="footer-container">
+        <div class="box-container">
+            <div class="box">
+                <h3>branch location</h3>
+                <a href="#">india</a>
+                <a href="#">USA</a>
+            </div> 
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="#">home</a>
+                <a href="#">services</a>
+                <a href="#">featured</a>
+                <a href="#">agents</a>
+                <a href="#">contact</a>
+            </div> 
+            <div class="box">
+                <h3>extra links</h3>
+                <a href="#">my account</a>
+                <a href="#">my favorite</a>
+                <a href="#">my list</a>
+            </div> 
+            <div class="box">
+                <h3>follow us</h3>
+                <a href="https://www.facebook.com/mohan.nagineni.5">facebook</a>
+                <a href="#">twitter</a>
+                <a href="#">instagram</a>
+            </div> 
+        </div>
+        <div class="credit">created by <span> RRR Team</span> | all rights reserved! </div>
+    </div>
+</section>
+
+<!-- ✅ Chatbot -->
+<div class="chat-icon" onclick="toggleChat()">💬</div>
+<div class="chat-container" id="chat-container">
+    <div class="chat-header">Interactive Cancer Chatbot</div>
+    <div class="chat-box" id="chat-box">
+        <p><strong>Bot:</strong> Hello! I'm Code Crusher, your AI assistant. How can I help you?</p>
+    </div>
+    <div id="question-buttons" class="question-container"></div>
+    <div class="chat-footer">
+        <input type="text" id="user-query" placeholder="Type your question here...">
+        <button onclick="sendQuery()" class="send-btn">Send</button>
+    </div>
+</div>
+
+<script>
+/* === Cancer Form Submission === */
+function submitCancerForm(event) {
+  event.preventDefault();
+  const data = {
+    name: document.getElementById("name").value,
+    age: document.getElementById("age").value,
+    symptoms: document.getElementById("symptoms").value,
+    value1: document.getElementById("value1").value,
+    value2: document.getElementById("value2").value
+  };
+
+  fetch("http://127.0.0.1:5000/predict", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(result => {
+    document.getElementById("cancer-result").innerHTML =
+      `<h3 style="color:green;">Result: ${result.prediction}</h3>`;
+  })
+  .catch(err => {
+    document.getElementById("cancer-result").innerHTML =
+      `<p style="color:red;">Error: ${err}</p>`;
+  });
+}
+
+/* === Chatbot Code (same as yours) === */
+const questions = [
+    "How can I prevent cancer?",
+    "What are early symptoms of cancer?",
+    "Does smoking cause cancer?",
+    "Can cancer be cured?",
+    "What are the risk factors for cancer?",
+    "What foods help reduce cancer risk?",
+    "How often should I get screened for cancer?",
+    "Other Query (Type your question)",
+    "Help & Support"
+];
+
+function toggleChat() {
+    const chatContainer = document.getElementById("chat-container");
+    if (chatContainer.style.display === "none" || chatContainer.style.display === "") {
+        chatContainer.style.display = "block";
+        setTimeout(() => chatContainer.style.transform = "translateY(0)", 10);
+    } else {
+        chatContainer.style.transform = "translateY(100%)";
+        setTimeout(() => chatContainer.style.display = "none", 300);
+    }
+}
+
+function loadQuestions() {
+    const questionContainer = document.getElementById("question-buttons");
+    questions.forEach(question => {
+        const button = document.createElement("button");
+        button.className = "question-btn";
+        button.innerText = question;
+        button.onclick = function () {
+            if (question === "Other Query (Type your question)") {
+                document.getElementById("user-query").focus();
+            } else if (question === "Help & Support") {
+                showHelpSupport();
+            } else {
+                fetchResponse(question);
+            }
+        };
+        questionContainer.appendChild(button);
+    });
+}
+
+function fetchResponse(userQuery) {
+    const chatBox = document.getElementById("chat-box");
+    chatBox.innerHTML += `<p><strong>You:</strong> ${userQuery}</p>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+    fetch("http://127.0.0.1:5000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: userQuery })
+    })
+    .then(response => response.json())
+    .then(data => {
+        chatBox.innerHTML += `<p><strong>Bot:</strong> ${data.response}</p>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    })
+    .catch(error => console.error("Error:", error));
+}
+
+function showHelpSupport() {
+    document.getElementById("chat-box").innerHTML += `<p><strong>Bot:</strong> Contact: support@cancerbot.com | Helpline: 1800-123-456</p>`;
+}
+
+loadQuestions();
+
+function sendQuery() {
+    const userInput = document.getElementById("user-query");
+    const userQuery = userInput.value.trim().toLowerCase();
+
+    if (userQuery === "") return;
+
+    const chatBox = document.getElementById("chat-box");
+
+    const userMessage = document.createElement("p");
+    userMessage.className = "user-message";
+    userMessage.innerHTML = `<strong>You:</strong> ${userInput.value}`;
+    chatBox.appendChild(userMessage);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    userInput.value = "";
+
+    const typingIndicator = document.createElement("p");
+    typingIndicator.className = "typing-indicator";
+    typingIndicator.innerHTML = `<span></span><span></span><span></span>`;
+    chatBox.appendChild(typingIndicator);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    setTimeout(() => {
+        chatBox.removeChild(typingIndicator);
+        let botResponse;
+
+        if (["hello", "hi", "hey"].includes(userQuery)) {
+            botResponse = "Hello! My name is Code Crusher. What do you want?";
+        } else {
+            botResponse = "I'm still learning! Please ask something else.";
+        }
+
+        const botMessage = document.createElement("p");
+        bot
